@@ -1,0 +1,26 @@
+name: PR692 Full Regression
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20.18.2'
+      - name: Install real ExifTool
+        run: sudo apt-get update -qq && sudo apt-get install -y libimage-exiftool-perl
+      - name: Run all tests with real parser
+        env:
+          CHECKS_TEST_EXIFTOOL: /usr/bin/exiftool
+          AUTO_FIX_TEST_EXIFTOOL: /usr/bin/exiftool
+        run: node --test .github/scripts/*.test.cjs .github/scripts/test-auto-fix.mjs
