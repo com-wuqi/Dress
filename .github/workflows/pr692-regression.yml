@@ -13,7 +13,7 @@ jobs:
         with:
           fetch-depth: 1
           persist-credentials: false
-          sparse-checkout: .github/scripts
+          sparse-checkout: .github
       - uses: actions/setup-node@v4
         with:
           node-version: '20.18.2'
